@@ -1,0 +1,337 @@
+{
+  "validation_table": [
+    {
+      "epsr": 1.5,
+      "Gamma_theory": -0.1010205144,
+      "Gamma_sim": -0.1006151571,
+      "Gamma_err_pct": 0.4012624318,
+      "VSWR_theory": 1.2247448714,
+      "VSWR_sim": 1.2252438577,
+      "VSWR_err_pct": 0.0407420576
+    },
+    {
+      "epsr": 2.0,
+      "Gamma_theory": -0.1715728753,
+      "Gamma_sim": -0.1707809967,
+      "Gamma_err_pct": 0.4615406446,
+      "VSWR_theory": 1.4142135624,
+      "VSWR_sim": 1.4141471449,
+      "VSWR_err_pct": 0.0046964253
+    },
+    {
+      "epsr": 4.0,
+      "Gamma_theory": -0.3333333333,
+      "Gamma_sim": -0.3311528566,
+      "Gamma_err_pct": 0.6541430188,
+      "VSWR_theory": 2.0,
+      "VSWR_sim": 1.9936585155,
+      "VSWR_err_pct": 0.3170742248
+    },
+    {
+      "epsr": 9.0,
+      "Gamma_theory": -0.5,
+      "Gamma_sim": -0.4949853557,
+      "Gamma_err_pct": 1.0029288676,
+      "VSWR_theory": 3.0,
+      "VSWR_sim": 2.988401115,
+      "VSWR_err_pct": 0.3866294995
+    },
+    {
+      "epsr": 16.0,
+      "Gamma_theory": -0.6,
+      "Gamma_sim": -0.5915548668,
+      "Gamma_err_pct": 1.4075222071,
+      "VSWR_theory": 4.0,
+      "VSWR_sim": 3.9707498524,
+      "VSWR_err_pct": 0.7312536888
+    }
+  ],
+  "model_comparison": [
+    {
+      "Condition": "In-Range Test (8-40 dB)",
+      "Model": "Matched-Filter",
+      "N": 533,
+      "Acc (%)": 78.4240150094,
+      "95% CI": "[74.7, 81.7]",
+      "Bump Recall (%)": 73.9130434783,
+      "Loc MAE (% L)": 4.4489598274,
+      "Loc RMSE (% L)": 12.0305299759,
+      "Gamma MAE": 0.0683824271,
+      "Load R_L MAE (Ohm)": 92.4993515015,
+      "Uncertain (%)": 0.0,
+      "Selective Acc (%)": 78.4240150094
+    },
+    {
+      "Condition": "In-Range Test (8-40 dB)",
+      "Model": "Random Forest",
+      "N": 533,
+      "Acc (%)": 94.7467166979,
+      "95% CI": "[92.5, 96.3]",
+      "Bump Recall (%)": 90.4347826087,
+      "Loc MAE (% L)": 2.6617481709,
+      "Loc RMSE (% L)": 7.157749176,
+      "Gamma MAE": 0.043143902,
+      "Load R_L MAE (Ohm)": 29.6633739471,
+      "Uncertain (%)": 7.3170731707,
+      "Selective Acc (%)": 97.975708502
+    },
+    {
+      "Condition": "In-Range Test (8-40 dB)",
+      "Model": "1D-CNN",
+      "N": 533,
+      "Acc (%)": 94.5590994371,
+      "95% CI": "[92.3, 96.2]",
+      "Bump Recall (%)": 91.3043478261,
+      "Loc MAE (% L)": 4.6664671898,
+      "Loc RMSE (% L)": 6.4330978394,
+      "Gamma MAE": 0.073084861,
+      "Load R_L MAE (Ohm)": 35.0304222107,
+      "Uncertain (%)": 0.0,
+      "Selective Acc (%)": 94.5590994371
+    },
+    {
+      "Condition": "Held-Out: Low SNR (<8 dB)",
+      "Model": "Matched-Filter",
+      "N": 1571,
+      "Acc (%)": 52.959898154,
+      "95% CI": "[50.5, 55.4]",
+      "Bump Recall (%)": 47.1337579618,
+      "Loc MAE (% L)": 15.0793123245,
+      "Loc RMSE (% L)": 27.237739563,
+      "Gamma MAE": 0.1231506318,
+      "Load R_L MAE (Ohm)": 130.9648742676,
+      "Uncertain (%)": 0.0,
+      "Selective Acc (%)": 52.959898154
+    },
+    {
+      "Condition": "Held-Out: Low SNR (<8 dB)",
+      "Model": "Random Forest",
+      "N": 1571,
+      "Acc (%)": 69.0006365372,
+      "95% CI": "[66.7, 71.2]",
+      "Bump Recall (%)": 61.4649681529,
+      "Loc MAE (% L)": 13.0751743317,
+      "Loc RMSE (% L)": 21.8421859741,
+      "Gamma MAE": 0.1091273502,
+      "Load R_L MAE (Ohm)": 75.5931549072,
+      "Uncertain (%)": 42.584341184,
+      "Selective Acc (%)": 84.5898004435
+    },
+    {
+      "Condition": "Held-Out: Low SNR (<8 dB)",
+      "Model": "1D-CNN",
+      "N": 1571,
+      "Acc (%)": 65.0541056652,
+      "95% CI": "[62.7, 67.4]",
+      "Bump Recall (%)": 62.4203821656,
+      "Loc MAE (% L)": 12.7813806534,
+      "Loc RMSE (% L)": 18.6724205017,
+      "Gamma MAE": 0.1329571158,
+      "Load R_L MAE (Ohm)": 66.2180480957,
+      "Uncertain (%)": 0.0,
+      "Selective Acc (%)": 65.0541056652
+    },
+    {
+      "Condition": "Held-Out: Unseen Pulse (pw=10)",
+      "Model": "Matched-Filter",
+      "N": 1128,
+      "Acc (%)": 84.3085106383,
+      "95% CI": "[82.1, 86.3]",
+      "Bump Recall (%)": 69.918699187,
+      "Loc MAE (% L)": 5.3138318062,
+      "Loc RMSE (% L)": 13.3349542618,
+      "Gamma MAE": 0.0760762691,
+      "Load R_L MAE (Ohm)": 119.9866027832,
+      "Uncertain (%)": 0.0,
+      "Selective Acc (%)": 84.3085106383
+    },
+    {
+      "Condition": "Held-Out: Unseen Pulse (pw=10)",
+      "Model": "Random Forest",
+      "N": 1128,
+      "Acc (%)": 91.5780141844,
+      "95% CI": "[89.8, 93.1]",
+      "Bump Recall (%)": 87.3983739837,
+      "Loc MAE (% L)": 4.0108389854,
+      "Loc RMSE (% L)": 11.6305322647,
+      "Gamma MAE": 0.0520364158,
+      "Load R_L MAE (Ohm)": 40.6589546204,
+      "Uncertain (%)": 8.0673758865,
+      "Selective Acc (%)": 94.6962391514
+    },
+    {
+      "Condition": "Held-Out: Unseen Pulse (pw=10)",
+      "Model": "1D-CNN",
+      "N": 1128,
+      "Acc (%)": 90.8687943262,
+      "95% CI": "[89.0, 92.4]",
+      "Bump Recall (%)": 91.0569105691,
+      "Loc MAE (% L)": 6.4120249748,
+      "Loc RMSE (% L)": 10.7421274185,
+      "Gamma MAE": 0.0854018852,
+      "Load R_L MAE (Ohm)": 42.8899612427,
+      "Uncertain (%)": 0.0,
+      "Selective Acc (%)": 90.8687943262
+    },
+    {
+      "Condition": "Held-Out: Unseen Length (30 m)",
+      "Model": "Matched-Filter",
+      "N": 1658,
+      "Acc (%)": 81.4234016888,
+      "95% CI": "[79.5, 83.2]",
+      "Bump Recall (%)": 72.6726726727,
+      "Loc MAE (% L)": 4.8162784576,
+      "Loc RMSE (% L)": 12.7705469131,
+      "Gamma MAE": 0.0746256858,
+      "Load R_L MAE (Ohm)": 108.5978240967,
+      "Uncertain (%)": 0.0,
+      "Selective Acc (%)": 81.4234016888
+    },
+    {
+      "Condition": "Held-Out: Unseen Length (30 m)",
+      "Model": "Random Forest",
+      "N": 1658,
+      "Acc (%)": 91.7370325694,
+      "95% CI": "[90.3, 93.0]",
+      "Bump Recall (%)": 90.3903903904,
+      "Loc MAE (% L)": 3.5247232914,
+      "Loc RMSE (% L)": 10.5405864716,
+      "Gamma MAE": 0.056444332,
+      "Load R_L MAE (Ohm)": 40.3104972839,
+      "Uncertain (%)": 9.8311218335,
+      "Selective Acc (%)": 95.1839464883
+    },
+    {
+      "Condition": "Held-Out: Unseen Length (30 m)",
+      "Model": "1D-CNN",
+      "N": 1658,
+      "Acc (%)": 90.1085645356,
+      "95% CI": "[88.6, 91.5]",
+      "Bump Recall (%)": 88.2882882883,
+      "Loc MAE (% L)": 5.8164386749,
+      "Loc RMSE (% L)": 9.128698349,
+      "Gamma MAE": 0.0834687352,
+      "Load R_L MAE (Ohm)": 38.9309692383,
+      "Uncertain (%)": 0.0,
+      "Selective Acc (%)": 90.1085645356
+    },
+    {
+      "Condition": "Held-Out: Two-Faults Far",
+      "Model": "Matched-Filter",
+      "N": 606,
+      "Acc (%)": 74.9174917492,
+      "95% CI": "[71.3, 78.2]",
+      "Bump Recall (%)": null,
+      "Loc MAE (% L)": 10.4217061996,
+      "Loc RMSE (% L)": 21.360742569,
+      "Gamma MAE": 0.0732833594,
+      "Load R_L MAE (Ohm)": 106.7083206177,
+      "Uncertain (%)": 0.0,
+      "Selective Acc (%)": 74.9174917492
+    },
+    {
+      "Condition": "Held-Out: Two-Faults Far",
+      "Model": "Random Forest",
+      "N": 606,
+      "Acc (%)": 53.1353135314,
+      "95% CI": "[49.2, 57.1]",
+      "Bump Recall (%)": null,
+      "Loc MAE (% L)": 10.3358983994,
+      "Loc RMSE (% L)": 22.9795379639,
+      "Gamma MAE": 0.0616755225,
+      "Load R_L MAE (Ohm)": 43.6990394592,
+      "Uncertain (%)": 43.8943894389,
+      "Selective Acc (%)": 55.2941176471
+    },
+    {
+      "Condition": "Held-Out: Two-Faults Far",
+      "Model": "1D-CNN",
+      "N": 606,
+      "Acc (%)": 41.9141914191,
+      "95% CI": "[38.0, 45.9]",
+      "Bump Recall (%)": null,
+      "Loc MAE (% L)": 12.8182096481,
+      "Loc RMSE (% L)": 17.1649417877,
+      "Gamma MAE": 0.1087058038,
+      "Load R_L MAE (Ohm)": 36.6722221375,
+      "Uncertain (%)": 0.0,
+      "Selective Acc (%)": 41.9141914191
+    },
+    {
+      "Condition": "Stress: Subtle Bumps (0.03-0.13)",
+      "Model": "Matched-Filter",
+      "N": 80,
+      "Acc (%)": 82.5,
+      "95% CI": "[72.7, 89.3]",
+      "Bump Recall (%)": 82.5,
+      "Loc MAE (% L)": 6.1722574234,
+      "Loc RMSE (% L)": 12.0764122009,
+      "Gamma MAE": 0.0454424322,
+      "Load R_L MAE (Ohm)": 23.5858573914,
+      "Uncertain (%)": 0.0,
+      "Selective Acc (%)": 82.5
+    },
+    {
+      "Condition": "Stress: Subtle Bumps (0.03-0.13)",
+      "Model": "Random Forest",
+      "N": 80,
+      "Acc (%)": 83.75,
+      "95% CI": "[74.2, 90.3]",
+      "Bump Recall (%)": 83.75,
+      "Loc MAE (% L)": 6.9186830521,
+      "Loc RMSE (% L)": 15.3586263657,
+      "Gamma MAE": 0.0470159948,
+      "Load R_L MAE (Ohm)": 31.4785060883,
+      "Uncertain (%)": 13.75,
+      "Selective Acc (%)": 85.5072463768
+    },
+    {
+      "Condition": "Stress: Subtle Bumps (0.03-0.13)",
+      "Model": "1D-CNN",
+      "N": 80,
+      "Acc (%)": 93.75,
+      "95% CI": "[86.2, 97.3]",
+      "Bump Recall (%)": 93.75,
+      "Loc MAE (% L)": 8.263130188,
+      "Loc RMSE (% L)": 13.3828802109,
+      "Gamma MAE": 0.0768114477,
+      "Load R_L MAE (Ohm)": 49.2115821838,
+      "Uncertain (%)": 0.0,
+      "Selective Acc (%)": 93.75
+    }
+  ],
+  "figures": [
+    {
+      "name": "slab_spectrum.png",
+      "path": "assets/figures/slab_spectrum.png"
+    },
+    {
+      "name": "convergence.png",
+      "path": "assets/figures/convergence.png"
+    },
+    {
+      "name": "lossy_decay.png",
+      "path": "assets/figures/lossy_decay.png"
+    },
+    {
+      "name": "omega_beta.png",
+      "path": "assets/figures/omega_beta.png"
+    },
+    {
+      "name": "drude_spectrum.png",
+      "path": "assets/figures/drude_spectrum.png"
+    },
+    {
+      "name": "05_confusion_matrices.png",
+      "path": "assets/figures/05_confusion_matrices.png"
+    },
+    {
+      "name": "06_noise_robustness.png",
+      "path": "assets/figures/06_noise_robustness.png"
+    },
+    {
+      "name": "07_explainability_importance_saliency.png",
+      "path": "assets/figures/07_explainability_importance_saliency.png"
+    }
+  ]
+}

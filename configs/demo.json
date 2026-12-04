@@ -1,0 +1,15 @@
+{
+  "nz": 400,
+  "dz": 0.001,
+  "nt": 1400,
+  "courant": 0.5,
+  "epsr_left": 1.0,
+  "epsr_right": 4.0,
+  "interface_pos": 200,
+  "sigma": 0.0,
+  "source": "modgauss",
+  "f0": 4000000000.0,
+  "tau": 16.0,
+  "src_pos": 60,
+  "snapshot_every": 8
+}

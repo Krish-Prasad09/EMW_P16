@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1D FDTD Electromagnetic Wave, TDR Fault &amp; Metamaterial Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="badge">Maxwell + Yee FDTD + Physics-Informed ML</span>
+        <h1>1D FDTD Electromagnetic Wave, TDR Fault &amp; Metamaterial Lab</h1>
+        <p class="subtitle">
+          Real-time client-side Yee FDTD physics engine: wave propagation, reflection &amp; VSWR,
+          transmission-line fault/load diagnostics (live Random Forest + Matched Filter), stub matching, and Drude negative-index metamaterials.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>94.75%</strong><span>5-Class RF In-Range Acc</span></div>
+        <div class="stat-pill"><strong>97.98%</strong><span>RF Selective (Confident)</span></div>
+        <div class="stat-pill"><strong>1.94&ndash;2.36</strong><span>6-Grid Yee Conv. Slope</span></div>
+        <div class="stat-pill"><strong>&le; 1.41%</strong><span>Dielectric &Gamma; Error</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar">
+    <div class="container tabs-inner">
+      <button class="tab-btn active" data-tab="tab-wave">1. 1D Maxwell FDTD Wave Lab</button>
+      <button class="tab-btn" data-tab="tab-tdr">2. Transmission Line TDR &amp; Live ML</button>
+      <button class="tab-btn" data-tab="tab-drude">3. Negative-Index Drude Metamaterial</button>
+      <button class="tab-btn" data-tab="tab-bench">4. Benchmarks &amp; Limitations</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- TAB 1: 1D MAXWELL FDTD WAVE LAB -->
+    <section id="tab-wave" class="tab-panel active">
+      <div class="layout-2col">
+        <aside class="card controls-card">
+          <h2>Maxwell 1D Grid &amp; Media</h2>
+          <div class="control-group">
+            <label>Source Type</label>
+            <select id="w-source">
+              <option value="gaussian">Gaussian Pulse</option>
+              <option value="modgauss" selected>Modulated Gaussian</option>
+              <option value="sine">Ramped Sinusoid (VSWR)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Medium 2 Permittivity &epsilon;<sub>r2</sub>: <span id="w-eps2-val">4.0</span></label>
+            <input type="range" id="w-eps2" min="1.0" max="16.0" step="0.5" value="4.0" />
+          </div>
+          <div class="control-group">
+            <label>Conductivity &sigma;<sub>2</sub> (S/m): <span id="w-sigma-val">0.000</span></label>
+            <input type="range" id="w-sigma" min="0.0" max="0.08" step="0.005" value="0.0" />
+          </div>
+          <div class="control-group">
+            <label>Interface Position (% grid): <span id="w-iface-val">55</span>%</label>
+            <input type="range" id="w-iface" min="35" max="80" step="1" value="55" />
+          </div>
+          <div class="control-group">
+            <label>Right Boundary Condition</label>
+            <select id="w-bc">
+              <option value="mur" selected>1st-Order Mur ABC (Absorbing)</option>
+              <option value="pec">PEC Wall (&Gamma; = -1)</option>
+              <option value="pmc">PMC Wall (&Gamma; = +1)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Frequency f<sub>0</sub> (GHz): <span id="w-freq-val">4.0</span></label>
+            <input type="range" id="w-freq" min="1.5" max="8.0" step="0.5" value="4.0" />
+          </div>
+          <div class="control-group">
+            <label>Courant Number S = c<sub>0</sub>&Delta;t/&Delta;z: <span id="w-courant-val">0.50</span></label>
+            <input type="range" id="w-courant" min="0.2" max="1.0" step="0.05" value="0.50" />
+          </div>
+          <div class="btn-row">
+            <button id="w-play" class="btn primary">Pause</button>
+            <button id="w-reset" class="btn secondary">Restart Wave</button>
+          </div>
+          <p class="hint">
+            Pulse modes replay cleanly after exiting the grid so trajectories stay crisp. Subcell averaging (&epsilon;<sub>1</sub>+&epsilon;<sub>2</sub>)/2 preserves O(&Delta;z&sup2;) accuracy.
+          </p>
+        </aside>
+
+        <div class="viz-stack">
+          <div class="metrics-row">
+            <div class="metric-card"><span>Analytic &Gamma;</span><strong id="w-gamma-th">-0.333</strong></div>
+            <div class="metric-card"><span>Analytic VSWR</span><strong id="w-vswr-th">2.000</strong></div>
+            <div class="metric-card"><span>Measured VSWR</span><strong id="w-vswr-sim">--</strong></div>
+            <div class="metric-card"><span>Resolution (PPW)</span><strong id="w-ppw">37.5</strong></div>
+          </div>
+          <div class="card">
+            <h3>Live E<sub>x</sub>(z, t) and H<sub>y</sub>(z, t)&middot;&eta;<sub>0</sub> Fields</h3>
+            <canvas id="w-field-canvas" width="880" height="300"></canvas>
+          </div>
+          <div class="card">
+            <h3>Space-Time Diagram E<sub>x</sub>(z, t) &mdash; Steep Slope in Medium 2 Shows Slower Wave Speed</h3>
+            <canvas id="w-xt-canvas" width="880" height="270"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TRANSMISSION LINE TDR & LIVE ML -->
+    <section id="tab-tdr" class="tab-panel">
+      <div class="layout-2col">
+        <aside class="card controls-card">
+          <h2>Transmission Line &amp; Fault</h2>
+          <div class="control-group">
+            <label>Line Length (m): <span id="t-len-val">20</span> m</label>
+            <input type="range" id="t-len" min="15" max="30" step="5" value="20" />
+          </div>
+          <div class="control-group">
+            <label>Characteristic Impedance Z<sub>0</sub> (&Omega;): <span id="t-z0-val">50</span> &Omega;</label>
+            <input type="range" id="t-z0" min="40" max="75" step="5" value="50" />
+          </div>
+          <div class="control-group">
+            <label>Load Termination Type</label>
+            <select id="t-load-type">
+              <option value="res" selected>Resistive Load R_L</option>
+              <option value="short">Short Circuit (0 &Omega;)</option>
+              <option value="open">Open Circuit (&infin;)</option>
+            </select>
+          </div>
+          <div class="control-group" id="t-rl-group">
+            <label>Load R<sub>L</sub> (&Omega;): <span id="t-rl-val">150</span> &Omega;</label>
+            <input type="range" id="t-rl" min="10" max="400" step="5" value="150" />
+          </div>
+          <div class="control-group">
+            <label>Fault Type</label>
+            <select id="t-fault">
+              <option value="none">None (Healthy Line)</option>
+              <option value="bump" selected>Impedance Bump</option>
+              <option value="open">Open-Circuit Break</option>
+              <option value="short">Short-Circuit Fault</option>
+              <option value="two_faults">Two Faults (Double Bump)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Fault 1 Position (% of line): <span id="t-fpos-val">35</span>%</label>
+            <input type="range" id="t-fpos" min="14" max="84" step="1" value="35" />
+          </div>
+          <div class="control-group" id="t-fpos2-group" style="display:none;">
+            <label>Fault 2 Position (% of line): <span id="t-fpos2-val">68</span>%</label>
+            <input type="range" id="t-fpos2" min="54" max="85" step="1" value="68" />
+          </div>
+          <div class="control-group" id="t-bz-group">
+            <label>Bump 1 Impedance Z<sub>bump</sub> (&Omega;): <span id="t-bz-val">25</span> &Omega;</label>
+            <input type="range" id="t-bz" min="15" max="140" step="1" value="25" />
+          </div>
+          <div class="control-group">
+            <label>Sensor Noise SNR (dB): <span id="t-snr-val">28</span> dB</label>
+            <input type="range" id="t-snr" min="2" max="40" step="1" value="28" />
+          </div>
+          <button id="t-run" class="btn primary full">Run FDTD TDR &amp; Diagnose</button>
+          <p class="hint" id="t-model-status">Loading exported Random Forest (25 trees)...</p>
+        </aside>
+
+        <div class="viz-stack">
+          <div class="metrics-row">
+            <div class="metric-card"><span>Live Random Forest</span><strong id="t-rf-fault">--</strong></div>
+            <div class="metric-card"><span>RF Fault Loc &amp; Load</span><strong id="t-rf-loc">--</strong></div>
+            <div class="metric-card"><span>Matched-Filter Baseline</span><strong id="t-mf-fault">--</strong></div>
+            <div class="metric-card"><span>Stub Match (d, l @60MHz)</span><strong id="t-stub">--</strong></div>
+          </div>
+          <div class="card">
+            <h3>Sending-End TDR Sensor V(t) &amp; Isolated Reflected Echo V<sub>refl</sub>(t)</h3>
+            <canvas id="t-tdr-canvas" width="880" height="285"></canvas>
+          </div>
+          <div class="card">
+            <h3>Transmission Line Space-Time V(z, t)</h3>
+            <canvas id="t-xt-canvas" width="880" height="250"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STAGE 6 NEGATIVE-INDEX DRUDE METAMATERIAL -->
+    <section id="tab-drude" class="tab-panel">
+      <div class="layout-2col">
+        <aside class="card controls-card">
+          <h2>Drude ADE-FDTD Slab</h2>
+          <div class="control-group">
+            <label>Plasma Frequency f<sub>p</sub> (GHz): <span id="d-fp-val">12.0</span></label>
+            <input type="range" id="d-fp" min="8.0" max="16.0" step="0.5" value="12.0" />
+          </div>
+          <div class="control-group">
+            <label>Carrier Frequency f<sub>0</sub> (GHz): <span id="d-f0-val">8.50</span></label>
+            <input type="range" id="d-f0" min="4.0" max="18.0" step="0.25" value="8.5" />
+          </div>
+          <div class="control-group">
+            <label>Collision Loss &gamma; (GHz): <span id="d-gam-val">0.20</span></label>
+            <input type="range" id="d-gam" min="0.0" max="0.8" step="0.05" value="0.20" />
+          </div>
+          <div class="btn-row">
+            <button id="d-play" class="btn primary">Pause</button>
+            <button id="d-reset" class="btn secondary">Restart Pulse</button>
+          </div>
+          <p class="hint">
+            Double-negative criterion: Re(&epsilon;) &lt; 0 and Re(&mu;) &lt; 0 for f &lt; f<sub>p</sub>.
+            Watch the <strong>orange dashed envelope move right</strong> while the <strong>blue phase ripples inside the green slab move left</strong>!
+          </p>
+        </aside>
+
+        <div class="viz-stack">
+          <div class="metrics-row">
+            <div class="metric-card"><span>Re(&epsilon;) at f<sub>0</sub></span><strong id="d-eps">-1.00</strong></div>
+            <div class="metric-card"><span>Re(&mu;) at f<sub>0</sub></span><strong id="d-mu">-1.00</strong></div>
+            <div class="metric-card"><span>Index Re(n)</span><strong id="d-n">-1.00</strong></div>
+            <div class="metric-card"><span>n = -1 Point</span><strong id="d-n1">8.49 GHz</strong></div>
+          </div>
+          <div class="card">
+            <h3>Live ADE-FDTD Wave E<sub>x</sub>(z, t) &amp; Pulse Envelope Entering Negative-Index Slab</h3>
+            <canvas id="d-field-canvas" width="880" height="290"></canvas>
+          </div>
+          <div class="card">
+            <h3>Analytic Drude Dispersion &omega; vs Re(&beta;)</h3>
+            <canvas id="d-disp-canvas" width="880" height="250"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VALIDATED BENCHMARKS & HONEST LIMITATIONS -->
+    <section id="tab-bench" class="tab-panel">
+      <div class="card limitations-card">
+        <h2>What This Tool Does and Does Not Show (Limitations &amp; Scope)</h2>
+        <div class="lim-grid">
+          <div class="lim-item">
+            <h4>Live Browser Models vs. Offline Deep Model</h4>
+            <p>
+              Tab 2 runs <strong>both</strong> the Matched-Filter CFAR baseline and the exported 25-tree Random Forest (<code>rf_browser_model.json</code>, with real tree-spread &ldquo;Uncertain&rdquo; detection) directly in JavaScript. The full 200-tree Random Forest and 1D-CNN run in Python / Streamlit and are benchmarked below.
+            </p>
+          </div>
+          <div class="lim-item">
+            <h4>Training Range &amp; Condition-Held-Out Testing</h4>
+            <p>
+              Retrained on 8,000 simulated lines spanning 0&ndash;40 dB SNR, bump reflection strength |&Gamma;| &isin; [0.03, 0.70], lengths 15&ndash;30 m, 6 pulse widths, 4 permittivities/Z<sub>0</sub>, 30% lossy lines, and 5 classes (including <code>two_faults</code>). Whole conditions (&lt;8 dB SNR, pw=10, length=30 m, far two-faults) were held out completely from training.
+            </p>
+          </div>
+          <div class="lim-item">
+            <h4>Honest Stress-Test Weaknesses</h4>
+            <p>
+              Below 8 dB SNR, RF accuracy drops to 69.0% (flagging 42.6% as <em>Uncertain</em>, raising selective accuracy to 84.6%). On held-out far <code>two_faults</code> (&gt;0.72 L), ML models drop to 41.9&ndash;53.1% while the Matched-Filter holds 74.9%. No real-world measured VNA/TDR hardware traces have been tested yet.
+            </p>
+          </div>
+          <div class="lim-item">
+            <h4>Physics Accuracy</h4>
+            <p>
+              Dielectric interface &Gamma; error is 0.40&ndash;1.41% (&epsilon;<sub>r</sub> = 1.5&ndash;16), with full-cycle VSWR error &le; 0.73%. 6-grid spatial convergence yields asymptotic pairwise slopes of 1.94&ndash;2.36. Slab |T(f)| MAE is 0.0146; Drude |T(f)| MAE is 0.0021 (f &ge; 4 GHz).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Condition-Held-Out ML &amp; Matched-Filter Evaluation (8,000-Sample Suite)</h2>
+        <div class="table-wrap">
+          <table id="bench-ml-table"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Dielectric Half-Space Physics Validation (Full-Cycle VSWR &amp; &Gamma; Sweep)</h2>
+        <div class="table-wrap">
+          <table id="bench-val-table"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Generated Python FDTD &amp; ML Verification Figures</h2>
+        <div id="bench-figures" class="figures-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Built with 1D Yee-Grid FDTD (Maxwell, Telegrapher &amp; ADE Drude) + Physics-Informed Random Forest &amp; 1D-CNN.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

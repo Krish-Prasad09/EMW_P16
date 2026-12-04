@@ -1,0 +1,14 @@
+data/
+ml/
+fdtd/
+scripts/
+tests/
+outputs/
+report/
+configs/
+*.py
+*.md
+*.txt
+*.json
+!netlify.toml
+__pycache__/
